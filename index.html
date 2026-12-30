@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRINT3D</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#001233">
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f5f7fb;color:#111;padding-bottom:90px}
+.topbar{background:#001233;color:#fff;display:flex;justify-content:space-between;gap:6px;padding:8px 10px;font-size:10px;font-weight:bold;white-space:nowrap;overflow:hidden}
+header{background:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px}
+.logo{height:46px;width:auto;max-width:130px;object-fit:contain}
+.busca{flex:1 1 100%;order:3;display:flex;border:2px solid #dbe4f0;border-radius:30px;overflow:hidden}
+.busca input{flex:1;border:0;padding:11px 14px;font-size:14px;outline:0;min-width:0}
+.busca button{background:#0057ff;color:#fff;border:0;width:48px;font-size:18px;cursor:pointer}
+.carrinhoTopo{text-align:center;font-size:11px;cursor:pointer;position:relative;min-width:52px;margin-left:auto}
+.carrinhoTopo span{font-size:24px;display:block}
+.carrinhoTopo b{position:absolute;top:-4px;right:4px;background:#0057ff;color:#fff;border-radius:50%;width:20px;height:20px;line-height:20px;font-size:12px}
+nav{background:#001233;color:#fff;display:flex;gap:4px;overflow-x:auto;padding:0 8px}
+nav button{background:none;border:0;color:#fff;padding:13px 14px;font-weight:bold;white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent}
+nav button.ativo{color:#00c2ff;border-bottom-color:#00c2ff}
+.hero{background:linear-gradient(120deg,#000d2e 20%,#0033aa 60%,#7b00ff);color:#fff;display:flex;align-items:center;gap:12px;padding:26px 16px;overflow:hidden}
+.hero h1{font-size:26px;line-height:1.15;margin:0 0 10px}
+.hero h1 em{color:#00b7ff;font-style:normal}
+.hero p{margin:0 0 16px;font-size:14px;line-height:1.4}
+.hero a{background:#0057ff;color:#fff;text-decoration:none;padding:12px 18px;border-radius:30px;font-weight:bold;display:inline-block;white-space:nowrap;font-size:14px}
+.hero img{width:38%;max-width:220px;border-radius:20px;flex-shrink:0}
+.dots{text-align:center;padding:8px}.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#cbd5e1;margin:0 3px}.dots i:first-child{background:#0057ff}
+.iconCats{display:flex;gap:10px;overflow-x:auto;padding:8px 12px 14px}
+.iconCats button{background:#fff;border:1px solid #dbe4f0;border-radius:14px;min-width:86px;padding:14px 6px;color:#0033aa;font-weight:bold;cursor:pointer}
+.iconCats span{font-size:28px;display:block;margin-bottom:6px}
+.titulo{display:flex;justify-content:space-between;align-items:center;padding:6px 14px}
+.titulo h2{margin:0;font-size:21px;border-left:5px solid #0057ff;padding-left:10px}
+.titulo a{color:#0057ff;font-weight:bold;text-decoration:none;font-size:14px;white-space:nowrap}
+#lista{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 12px 16px}
+.produto{background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;padding-bottom:12px}
+.produto img{width:100%;height:150px;object-fit:cover;background:#eee;cursor:zoom-in}
+.produto h3{font-size:14px;min-height:34px;margin:10px 12px 0}
+.cat{color:#0057ff;font-size:12px;margin:8px 12px 0;font-weight:bold}
+.preco{font-weight:bold;font-size:19px;margin:8px 12px}
+.linha{display:flex;flex-direction:column;gap:8px;margin:0 12px}
+.qtdProd{display:flex;align-items:center;justify-content:space-between;background:#f0f4fa;border-radius:10px;padding:4px}
+.qtdProd button{width:42px;height:34px;border:0;border-radius:8px;background:#fff;font-size:20px;font-weight:bold;cursor:pointer}
+.qtdProd span{flex:1;text-align:center;font-weight:bold}
+.add{background:#0057ff;color:#fff;border:0;height:44px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%;font-size:13px;white-space:nowrap}
+.faltando{color:red;font-size:11px;word-break:break-all;padding:20px 10px;text-align:center}
+.beneficios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 12px 16px;background:#eef3fa;border-radius:14px;padding:16px}
+.beneficios div{font-size:13px}.beneficios b{display:block;font-size:14px;color:#001233}
+footer{background:#001233;color:#fff;padding:24px 18px;text-align:center}
+footer img{height:60px;max-width:200px;object-fit:contain}
+footer p{font-size:14px;line-height:1.6}
+#carrinhoBtn{position:fixed;left:12px;right:12px;bottom:12px;background:#00be5a;color:#fff;border:0;padding:16px;border-radius:16px;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,.25);z-index:20}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:flex-end;justify-content:center;z-index:30}
+.caixa{background:#fff;border-radius:22px 22px 0 0;padding:20px;width:100%;max-width:520px;max-height:92vh;overflow:auto}
+.item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0;gap:8px}
+.qtd button{width:32px;height:32px;border:0;border-radius:50%;background:#f0f0f0;font-weight:bold;cursor:pointer}
+.caixa input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;margin:6px 0 12px;font-size:16px}
+.total{font-size:20px;font-weight:bold;text-align:right;margin:15px 0}
+.finalizar{background:#00be5a;color:#fff;border:0;padding:16px;border-radius:14px;font-weight:bold;font-size:16px;cursor:pointer;width:100%}
+.fechar{background:#eee;border:0;padding:13px;border-radius:14px;width:100%;margin-top:10px;cursor:pointer}
+.chave{background:#f4f4f4;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
+#fotoModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;align-items:center;justify-content:center;flex-direction:column;padding:18px}
+#fotoModal img{max-width:100%;max-height:78vh;border-radius:16px;object-fit:contain;background:#fff}
+#fotoModal p{color:#fff;font-weight:bold;text-align:center;margin:14px 0}
+#fotoModal button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:22px;font-weight:bold;cursor:pointer}
+@media(min-width:800px){#lista{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:48px}.beneficios{grid-template-columns:repeat(4,1fr)}.busca{flex:1;order:0}.carrinhoTopo{margin-left:0}.topbar{font-size:12px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>📍 Santa Rita/PB</span><span>🚚 Entrega p/ todo Brasil</span><span>🛡️ Compra segura</span></div>
+
+<header>
+  <img class="logo" src="logo.jpg" alt="PRINT3D">
+  <div class="busca"><input id="busca" placeholder="O que você está procurando?" oninput="buscar()"><button>🔍</button></div>
+  <div class="carrinhoTopo" onclick="abrirCarrinho()"><span>🛒</span>Carrinho<b id="qtdTopo">0</b></div>
+</header>
+
+<nav id="nav"></nav>
+
+<section class="hero">
+  <div>
+    <h1>Transforme suas ideias em <em>realidade!</em></h1>
+    <p>Produtos personalizados, qualidade e muito mais para você!</p>
+    <a href="#produtos">🛒 Ver Produtos →</a>
+  </div>
+  <img src="logo.jpg" alt="PRINT3D">
+</section>
+<div class="dots"><i></i><i></i><i></i><i></i></div>
+
+<div class="iconCats">
+  <button onclick="filtrar('Chaveiros')"><span>🔑</span>Chaveiros</button>
+  <button onclick="filtrar('Kit de Carimbos')"><span>🖨️</span>Carimbos</button>
+  <button onclick="filtrar('Decoração')"><span>🖼️</span>Decoração</button>
+  <button onclick="filtrar('Todos')"><span>🎁</span>Presentes</button>
+  <button onclick="filtrar('Letreiros Personalizados')"><span>🪪</span>Personalizados</button>
+  <button onclick="filtrar('Kit de Ejetores')"><span>🏅</span>Ejetores</button>
+  <button onclick="filtrar('Bebê / Maternidade')"><span>👶</span>Bebê</button>
+  <button onclick="filtrar('Todos')"><span>•••</span>Outros</button>
+</div>
+
+<div class="titulo" id="produtos"><h2>Produtos em Destaque</h2><a href="#" onclick="filtrar('Todos');return false">Ver todos →</a></div>
+<div id="lista"></div>
+
+<div class="beneficios">
+  <div>🛡️ <b>Compra Segura</b>Seus dados protegidos</div>
+  <div>🚚 <b>Entrega Rápida</b>Para todo o Brasil</div>
+  <div>💳 <b>Diversas Formas</b>Pix, Cartão e mais</div>
+  <div>🎧 <b>Atendimento Especializado</b>Estamos aqui para ajudar</div>
+</div>
+
+<footer>
+  <img src="logo.jpg" alt="PRINT3D">
+  <p><b>Sua ideia, nossa impressão!</b></p>
+  <p>📱 (83) 98125-0786<br>📍 Santa Rita/PB</p>
+  <p>© 2026 Print3D. Todos os direitos reservados.</p>
+</footer>
+
+<button id="carrinhoBtn" onclick="abrirCarrinho()">🛒 Ver carrinho (0) - R$ 0,00</button>
+
+<div id="modal"><div class="caixa">
+  <h2>🛒 Seu carrinho</h2><div id="itens"></div><p class="total" id="total"></p>
+  <label>Seu nome:</label><input id="nomeCliente" placeholder="Ex: Maria Silva">
+  <label>Seu celular (WhatsApp):</label><input id="celCliente" type="tel" placeholder="Ex: 83 99999-9999">
+  <p>Pagamento no Pix:</p><div class="chave">83981250786</div>
+  <p style="font-size:14px">Finalize o pedido, pague no Pix e envie o comprovante na conversa que abrir.</p>
+  <button class="finalizar" onclick="finalizar()">FINALIZAR PEDIDO NO WHATSAPP</button>
+  <button class="fechar" onclick="fechar()">Continuar comprando</button>
+</div></div>
+
+<div id="fotoModal" onclick="fecharFoto()">
+  <button>✕</button>
+  <img id="fotoGrande" src="" alt="">
+  <p id="fotoNome"></p>
+</div>
+
+<script>
+const produtos=[
+["Plaquinha de Nascimento Personalizado","Bebê / Maternidade",65,"plaquinha-de-nascimento-personalizado.jpg"],
+["Trio de Esculturas Geométricas","Decoração",119,"trio-de-esculturas-geometricas.jpg"],
+["Kit de Carimbos Tema São João","Kit de Carimbos",28,"kit-carimbos-sao-joao.jpg"],
+["Carimbos Tema Vaquinha","Kit de Carimbos",25,"carimbos-tema-vaquinha.jpg"],
+["Carimbos Tema Ladybug","Kit de Carimbos",25,"carimbos-tema-ladybug.jpg"],
+["Carimbos Tema Espaço","Kit de Carimbos",25,"carimbos-tema-espaco.jpg"],
+["Kit de Carimbos Alice no País das Maravilhas","Kit de Carimbos",27,"carimbos-alice-no-pais-das-maravilhas.jpg"],
+["Kit de Carimbos Tema Natal","Kit de Carimbos",25,"carimbos-tema-do-natal.jpg"],
+["Carimbos Tema Snoopy","Kit de Carimbos",27,"carimbos-tema-do-snoopy.jpg"],
+["Kit de Ejetores para Docinho Tema K-pop","Kit de Ejetores",62,"ejetor-tema-k-pop.jpg"],
+["Ejetor de Docinho Tema Ursinho Pooh","Kit de Ejetores",35,"ejetor-tema-do-ursinho-pooh.jpg"],
+["Letreiro Decorativo Personalizado","Letreiros Personalizados",65,"letreiro-decorativo-personalizado.jpg"],
+["Letreiro Decorativo Ore e Confie Branco","Letreiros Personalizados",27,"letreiro-decorativo-ore-e-confie-branco.jpg"],
+["Letreiro Decorativo Ore e Confie Preto","Letreiros Personalizados",30,"letreiro-decorativo-ore-e-confie-preto.jpg"],
+["Letreiro Decorativo Ore e Confie Bege","Letreiros Personalizados",27,"letreiro-decorativo-ore-e-confie-bege.jpg"],
+["Chaveiro Papai Noel","Chaveiros",11,"chaveiro-papai-noel.jpg"],
+["Chaveiro Feliz Ano Novo","Chaveiros",10,"chaveiro-feliz-ano-novo.jpg"],
+["Chaveiro Feliz Natal","Chaveiros",10,"chaveiro-feliz-natal.jpg"],
+["Chaveiro Naruto","Chaveiros",10,"chaveiro-naruto.jpg"],
+["Chaveiro Sasuke","Chaveiros",10,"chaveiro-sasuke.jpg"],
+["Chaveiro Sakura","Chaveiros",10,"chaveiro-sakura.jpg"],
+["Chaveiro Capacete","Chaveiros",10,"chaveiro-capacete.jpg"],
+["Kit de Chaveiros Natalinos","Chaveiros",22,"kit-chaveiros-natalinos.jpg"]
+];
+let carrinho={},quantidades={},catAtual="Todos";
+const lista=document.getElementById("lista"),nav=document.getElementById("nav");
+const categorias=["Todos",...new Set(produtos.map(p=>p[1]))];
+function dinheiro(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+categorias.forEach((c,i)=>{
+  const b=document.createElement("button");b.textContent=i===0?"Início":c;if(i===0)b.classList.add("ativo");
+  b.onclick=()=>filtrar(c);b.dataset.cat=c;nav.appendChild(b);
+});
+function filtrar(c){
+  catAtual=c;
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("ativo",x.dataset.cat===c));
+  mostrar();
+  document.getElementById("produtos").scrollIntoView({behavior:"smooth"});
+}
+function buscar(){mostrar()}
+function mostrar(){
+  const termo=document.getElementById("busca").value.toLowerCase();
+  lista.innerHTML="";
+  produtos.forEach((p,i)=>{
+    if(catAtual!=="Todos"&&p[1]!==catAtual)return;
+    if(termo&&!p[0].toLowerCase().includes(termo))return;
+    if(!quantidades[i])quantidades[i]=1;
+    lista.innerHTML+=`<div class="produto">
+    <img src="${p[3]}" alt="${p[0]}" onclick="abrirFoto('${p[3]}','${p[0]}')" onerror="this.outerHTML='<p class=faltando>FOTO NÃO ACHADA:<br>${p[3]}</p>'">
+    <div class="cat">${p[1]}</div><h3>${p[0]}</h3><p class="preco">${dinheiro(p[2])}</p>
+    <div class="linha"><div class="qtdProd">
+      <button onclick="mudarQtd(${i},-1)">-</button><span id="qtd-${i}">${quantidades[i]}</span><button onclick="mudarQtd(${i},1)">+</button>
+    </div><button class="add" onclick="adicionar(${i})">🛒 Adicionar ao Carrinho</button></div></div>`;
+  });
+  if(!lista.innerHTML)lista.innerHTML="<p style='padding:20px'>Nenhum produto encontrado.</p>";
+}
+mostrar();
+function mudarQtd(i,d){quantidades[i]=Math.max(1,(quantidades[i]||1)+d);document.getElementById("qtd-"+i).innerText=quantidades[i]}
+function adicionar(i){const q=quantidades[i]||1;carrinho[i]=(carrinho[i]||0)+q;atualizarBotao();alert(q+"x "+produtos[i][0]+" adicionado ao carrinho!")}
+function mudar(i,d){carrinho[i]+=d;if(carrinho[i]<=0)delete carrinho[i];atualizarBotao();abrirCarrinho()}
+function totalCarrinho(){return Object.entries(carrinho).reduce((s,[i,q])=>s+produtos[i][2]*q,0)}
+function atualizarBotao(){
+  const qtd=Object.values(carrinho).reduce((s,q)=>s+q,0);
+  document.getElementById("carrinhoBtn").innerText=`🛒 Ver carrinho (${qtd}) - ${dinheiro(totalCarrinho())}`;
+  document.getElementById("qtdTopo").innerText=qtd;
+}
+function abrirCarrinho(){
+  const itens=document.getElementById("itens");itens.innerHTML="";
+  if(Object.keys(carrinho).length===0)itens.innerHTML="<p>Seu carrinho está vazio.</p>";
+  Object.entries(carrinho).forEach(([i,q])=>{
+    itens.innerHTML+=`<div class="item"><div><b>${produtos[i][0]}</b><br>${dinheiro(produtos[i][2])} x ${q} = <b>${dinheiro(produtos[i][2]*q)}</b></div>
+    <div class="qtd"><button onclick="mudar(${i},-1)">-</button> ${q} <button onclick="mudar(${i},1)">+</button></div></div>`;
+  });
+  document.getElementById("total").innerText="Total: "+dinheiro(totalCarrinho());
+  document.getElementById("modal").style.display="flex";
+}
+function fechar(){document.getElementById("modal").style.display="none"}
+function finalizar(){
+  const nome=document.getElementById("nomeCliente").value.trim(),cel=document.getElementById("celCliente").value.trim();
+  if(Object.keys(carrinho).length===0){alert("Adicione um produto ao carrinho primeiro.");return}
+  if(!nome){alert("Coloque seu nome.");return}
+  if(cel.replace(/\D/g,"").length<10){alert("Coloque seu celular com DDD.");return}
+  let texto=`Olá, PRINT3D! Quero finalizar meu pedido:\n\n`;
+  Object.entries(carrinho).forEach(([i,q])=>{texto+=`• ${q}x ${produtos[i][0]} - ${dinheiro(produtos[i][2]*q)}\n`});
+  texto+=`\nTotal: ${dinheiro(totalCarrinho())}\n\nNome: ${nome}\nCelular: ${cel}\n\nVou pagar no Pix 83981250786 e enviar o comprovante aqui.`;
+  window.open("https://wa.me/5583981250786?text="+encodeURIComponent(texto),"_blank");
+}
+function abrirFoto(src,nome){
+  document.getElementById("fotoGrande").src=src;
+  document.getElementById("fotoNome").innerText=nome;
+  document.getElementById("fotoModal").style.display="flex";
+}
+function fecharFoto(){document.getElementById("fotoModal").style.display="none"}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
+</script>
+</body>
+</html>
