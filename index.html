@@ -230,7 +230,7 @@ function abrirFoto(src,nome){
   document.getElementById("fotoModal").style.display="flex";
 }
 function fecharFoto(){document.getElementById("fotoModal").style.display="none"}
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}async function pagarCartao(){if(Object.keys(carrinho).length===0){alert("Adicione um produto.");return;}const items=Object.entries(carrinho).map(function(e){return{title:produtos[e[0]][0],quantity:e[1],unit_price:produtos[e[0]][2]};});const r=await fetch("/api/create-preference",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:items})});const d=await http://r.json();if(d.init_point){location.href=d.init_point;}else{alert("Erro ao abrir o pagamento.");}}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}async function pagarCartao(){if(Object.keys(carrinho).length===0){alert("Adicione um produto.");return;}const items=Object.entries(carrinho).map(function(e){return{title:produtos[e[0]][0],quantity:e[1],unit_price:produtos[e[0]][2]};});const r=await fetch("/api/create-preference",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:items})});const d=await r.json();if(d.init_point){location.href=d.init_point;}else{alert("Erro ao abrir o pagamento.");}}
 </script>
 </body>
 </html>
