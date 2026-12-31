@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -71,74 +69,55 @@ footer p{font-size:14px;line-height:1.6}
 </style>
 </head>
 <body>
-
 <div class="topbar"><span>📍 Santa Rita/PB</span><span>🚚 Entrega p/ todo Brasil</span><span>🛡️ Compra segura</span></div>
-
 <header>
-  <img class="logo" src="logo.jpg" alt="PRINT3D">
-  <div class="busca"><input id="busca" placeholder="O que você está procurando?" oninput="buscar()"><button>🔍</button></div>
-  <div class="carrinhoTopo" onclick="abrirCarrinho()"><span>🛒</span>Carrinho<b id="qtdTopo">0</b></div>
+<img class="logo" src="logo.jpg" alt="PRINT3D" onerror="erroFoto(this)">
+<div class="busca"><input id="busca" placeholder="O que você está procurando?" oninput="buscar()"><button>🔍</button></div>
+<div class="carrinhoTopo" onclick="abrirCarrinho()"><span>🛒</span>Carrinho<b id="qtdTopo">0</b></div>
 </header>
-
 <nav id="nav"></nav>
-
-<section class="hero">
-  <div>
-    <h1>Transforme suas ideias em <em>realidade!</em></h1>
-    <p>Produtos personalizados, qualidade e muito mais para você!</p>
-    <a href="#produtos">🛒 Ver Produtos →</a>
-  </div>
-  <img src="logo.jpg" alt="PRINT3D">
-</section>
+<section class="hero"><div>
+<h1>Transforme suas ideias em <em>realidade!</em></h1>
+<p>Produtos personalizados, qualidade e muito mais para você!</p>
+<a href="#produtos">🛒 Ver Produtos →</a>
+</div><img src="logo.jpg" alt="PRINT3D" onerror="erroFoto(this)"></section>
 <div class="dots"><i></i><i></i><i></i><i></i></div>
-
 <div class="iconCats">
-  <button onclick="filtrar('Chaveiros')"><span>🔑</span>Chaveiros</button>
-  <button onclick="filtrar('Kit de Carimbos')"><span>🖨️</span>Carimbos</button>
-  <button onclick="filtrar('Decoração')"><span>🖼️</span>Decoração</button>
-  <button onclick="filtrar('Todos')"><span>🎁</span>Presentes</button>
-  <button onclick="filtrar('Letreiros Personalizados')"><span>🪪</span>Personalizados</button>
-  <button onclick="filtrar('Kit de Ejetores')"><span>🏅</span>Ejetores</button>
-  <button onclick="filtrar('Bebê / Maternidade')"><span>👶</span>Bebê</button>
-  <button onclick="filtrar('Todos')"><span>•••</span>Outros</button>
+<button onclick="filtrar('Chaveiros')"><span>🔑</span>Chaveiros</button>
+<button onclick="filtrar('Kit de Carimbos')"><span>🖨️</span>Carimbos</button>
+<button onclick="filtrar('Decoração')"><span>🖼️</span>Decoração</button>
+<button onclick="filtrar('Todos')"><span>🎁</span>Presentes</button>
+<button onclick="filtrar('Letreiros Personalizados')"><span>🪪</span>Personalizados</button>
+<button onclick="filtrar('Kit de Ejetores')"><span>🏅</span>Ejetores</button>
+<button onclick="filtrar('Bebê / Maternidade')"><span>👶</span>Bebê</button>
+<button onclick="filtrar('Todos')"><span>•••</span>Outros</button>
 </div>
-
 <div class="titulo" id="produtos"><h2>Produtos em Destaque</h2><a href="#" onclick="filtrar('Todos');return false">Ver todos →</a></div>
 <div id="lista"></div>
-
 <div class="beneficios">
-  <div>🛡️ <b>Compra Segura</b>Seus dados protegidos</div>
-  <div>🚚 <b>Entrega Rápida</b>Para todo o Brasil</div>
-  <div>💳 <b>Diversas Formas</b>Pix, Cartão e mais</div>
-  <div>🎧 <b>Atendimento Especializado</b>Estamos aqui para ajudar</div>
+<div>🛡️ <b>Compra Segura</b>Seus dados protegidos</div>
+<div>🚚 <b>Entrega Rápida</b>Para todo o Brasil</div>
+<div>💳 <b>Diversas Formas</b>Pix, Cartão e mais</div>
+<div>🎧 <b>Atendimento Especializado</b>Estamos aqui para ajudar</div>
 </div>
-
 <footer>
-  <img src="logo.jpg" alt="PRINT3D">
-  <p><b>Sua ideia, nossa impressão!</b></p>
-  <p>📱 (83) 98125-0786<br>📍 Santa Rita/PB</p>
-  <p>© 2026 Print3D. Todos os direitos reservados.</p>
+<img src="logo.jpg" alt="PRINT3D" onerror="erroFoto(this)">
+<p><b>Sua ideia, nossa impressão!</b></p>
+<p>📱 (83) 98125-0786<br>📍 Santa Rita/PB</p>
+<p>© 2026 Print3D. Todos os direitos reservados.</p>
 </footer>
-
 <button id="carrinhoBtn" onclick="abrirCarrinho()">🛒 Ver carrinho (0) - R$ 0,00</button>
-
 <div id="modal"><div class="caixa">
-  <h2>🛒 Seu carrinho</h2><div id="itens"></div><p class="total" id="total"></p>
-  <label>Seu nome:</label><input id="nomeCliente" placeholder="Ex: Maria Silva">
-  <label>Seu celular (WhatsApp):</label><input id="celCliente" type="tel" placeholder="Ex: 83 99999-9999">
-  <p>Pagamento no Pix:</p><div class="chave">83981250786</div>
-  <p style="font-size:14px">Finalize o pedido, pague no Pix e envie o comprovante na conversa que abrir.</p>
-  <button class="finalizar" onclick="finalizar()">FINALIZAR PEDIDO NO WHATSAPP</button>
-  <button class="finalizar" style="background:#009ee3;margin-top:10px" onclick="pagarCartao()">💳 Pagar no cartão</button>
-  <button class="fechar" onclick="fechar()">Continuar comprando</button>
+<h2>🛒 Seu carrinho</h2><div id="itens"></div><p class="total" id="total"></p>
+<label>Seu nome:</label><input id="nomeCliente" placeholder="Ex: Maria Silva">
+<label>Seu celular (WhatsApp):</label><input id="celCliente" type="tel" placeholder="Ex: 83 99999-9999">
+<p>Pagamento no Pix:</p><div class="chave">83981250786</div>
+<p style="font-size:14px">Finalize o pedido, pague no Pix e envie o comprovante na conversa que abrir.</p>
+<button class="finalizar" onclick="finalizar()">FINALIZAR PEDIDO NO WHATSAPP</button>
+<button class="finalizar" style="background:#009ee3;margin-top:10px" onclick="pagarCartao()">💳 Pagar no cartão</button>
+<button class="fechar" onclick="fechar()">Continuar comprando</button>
 </div></div>
-
-<div id="fotoModal" onclick="fecharFoto()">
-  <button>✕</button>
-  <img id="fotoGrande" src="" alt="">
-  <p id="fotoNome"></p>
-</div>
-
+<div id="fotoModal" onclick="fecharFoto()"><button>✕</button><img id="fotoGrande" src="" alt=""><p id="fotoNome"></p></div>
 <script>
 const produtos=[
 ["Plaquinha de Nascimento Personalizado","Bebê / Maternidade",65,"plaquinha-de-nascimento-personalizado.jpg"],
@@ -169,29 +148,51 @@ let carrinho={},quantidades={},catAtual="Todos";
 const lista=document.getElementById("lista"),nav=document.getElementById("nav");
 const categorias=["Todos",...new Set(produtos.map(p=>p[1]))];
 function dinheiro(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
-categorias.forEach((c,i)=>{
-  const b=document.createElement("button");b.textContent=i===0?"Início":c;if(i===0)b.classList.add("ativo");
-  b.onclick=()=>filtrar(c);b.dataset.cat=c;nav.appendChild(b);
-});
-function filtrar(c){
-  catAtual=c;
-  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("ativo",x.dataset.cat===c));
-  mostrar();
-  document.getElementById("produtos").scrollIntoView({behavior:"smooth"});
-}
+categorias.forEach((c,i)=>{const b=document.createElement("button");b.textContent=i===0?"Início":c;if(i===0)b.classList.add("ativo");b.onclick=()=>filtrar(c);b.dataset.cat=c;nav.appendChild(b);});
+function filtrar(c){catAtual=c;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("ativo",x.dataset.cat===c));mostrar();document.getElementById("produtos").scrollIntoView({behavior:"smooth"});}
 function buscar(){mostrar()}
+/* CORREÇÃO DAS FOTOS: tenta nomes parecidos automaticamente */
+function variantes(arq){
+  const base=arq.replace(/\.(jpg|jpeg|png|webp)$/i,"");
+  let nomes=[base,
+    base.startsWith("kit-")?base.slice(4):"kit-"+base,
+    base.replace("carimbos-","kit-carimbos-").replace("kit-kit-","kit-"),
+    base.replace("kit-carimbos-","carimbos-"),
+    base.replace("-tema-do-","-tema-"),
+    base.replace("-tema-","-tema-do-"),
+    base.replace("-tema-","-"),
+    base.replace("ejetor-","ejetores-"),
+    base.replace("ejetores-","ejetor-"),
+    base.replace("chaveiro-","chaveiros-"),
+    base.replace("chaveiros-","chaveiro-")
+  ];
+  if(base.includes("alice"))nomes.push("kit-carimbos-alice-no-pais-das-maravilhas","carimbos-tema-alice","kit-carimbos-tema-alice","carimbos-alice","alice-no-pais-das-maravilhas");
+  nomes=[...new Set(nomes)];
+  let lista=[];
+  nomes.forEach(n=>[".jpg",".jpeg",".png",".webp",".JPG"].forEach(e=>lista.push(n+e)));
+  return lista.filter(x=>x!==arq);
+}
+function erroFoto(img){
+  if(!img.dataset.original)img.dataset.original=img.getAttribute("src");
+  const tentativas=variantes(img.dataset.original);
+  let t=parseInt(img.dataset.t||"0");
+  if(t<tentativas.length){img.dataset.t=t+1;img.src=tentativas[t];return;}
+  img.onerror=null;
+  img.outerHTML='<p class="faltando">FOTO NÃO ACHADA:<br>'+img.dataset.original+'</p>';
+}
 function mostrar(){
-  const termo=document.getElementById("busca").value.toLowerCase();
+  const termo=document.getElementById("busca").value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   lista.innerHTML="";
   produtos.forEach((p,i)=>{
     if(catAtual!=="Todos"&&p[1]!==catAtual)return;
-    if(termo&&!p[0].toLowerCase().includes(termo))return;
+    const nomeBusca=p[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    if(termo&&!nomeBusca.includes(termo))return;
     if(!quantidades[i])quantidades[i]=1;
     lista.innerHTML+=`<div class="produto">
-    <img src="${p[3]}" alt="${p[0]}" onclick="abrirFoto('${p[3]}','${p[0]}')" onerror="this.outerHTML='<p class=faltando>FOTO NÃO ACHADA:<br>${p[3]}</p>'">
+    <img src="${p[3]}" alt="${p[0]}" loading="lazy" onclick="abrirFoto(this.src,'${p[0]}')" onerror="erroFoto(this)">
     <div class="cat">${p[1]}</div><h3>${p[0]}</h3><p class="preco">${dinheiro(p[2])}</p>
     <div class="linha"><div class="qtdProd">
-      <button onclick="mudarQtd(${i},-1)">-</button><span id="qtd-${i}">${quantidades[i]}</span><button onclick="mudarQtd(${i},1)">+</button>
+    <button onclick="mudarQtd(${i},-1)">-</button><span id="qtd-${i}">${quantidades[i]}</span><button onclick="mudarQtd(${i},1)">+</button>
     </div><button class="add" onclick="adicionar(${i})">🛒 Adicionar ao Carrinho</button></div></div>`;
   });
   if(!lista.innerHTML)lista.innerHTML="<p style='padding:20px'>Nenhum produto encontrado.</p>";
@@ -201,18 +202,11 @@ function mudarQtd(i,d){quantidades[i]=Math.max(1,(quantidades[i]||1)+d);document
 function adicionar(i){const q=quantidades[i]||1;carrinho[i]=(carrinho[i]||0)+q;atualizarBotao();alert(q+"x "+produtos[i][0]+" adicionado ao carrinho!")}
 function mudar(i,d){carrinho[i]+=d;if(carrinho[i]<=0)delete carrinho[i];atualizarBotao();abrirCarrinho()}
 function totalCarrinho(){return Object.entries(carrinho).reduce((s,[i,q])=>s+produtos[i][2]*q,0)}
-function atualizarBotao(){
-  const qtd=Object.values(carrinho).reduce((s,q)=>s+q,0);
-  document.getElementById("carrinhoBtn").innerText=`🛒 Ver carrinho (${qtd}) - ${dinheiro(totalCarrinho())}`;
-  document.getElementById("qtdTopo").innerText=qtd;
-}
+function atualizarBotao(){const qtd=Object.values(carrinho).reduce((s,q)=>s+q,0);document.getElementById("carrinhoBtn").innerText=`🛒 Ver carrinho (${qtd}) - ${dinheiro(totalCarrinho())}`;document.getElementById("qtdTopo").innerText=qtd;}
 function abrirCarrinho(){
   const itens=document.getElementById("itens");itens.innerHTML="";
   if(Object.keys(carrinho).length===0)itens.innerHTML="<p>Seu carrinho está vazio.</p>";
-  Object.entries(carrinho).forEach(([i,q])=>{
-    itens.innerHTML+=`<div class="item"><div><b>${produtos[i][0]}</b><br>${dinheiro(produtos[i][2])} x ${q} = <b>${dinheiro(produtos[i][2]*q)}</b></div>
-    <div class="qtd"><button onclick="mudar(${i},-1)">-</button> ${q} <button onclick="mudar(${i},1)">+</button></div></div>`;
-  });
+  Object.entries(carrinho).forEach(([i,q])=>{itens.innerHTML+=`<div class="item"><div><b>${produtos[i][0]}</b><br>${dinheiro(produtos[i][2])} x ${q} = <b>${dinheiro(produtos[i][2]*q)}</b></div><div class="qtd"><button onclick="mudar(${i},-1)">-</button> ${q} <button onclick="mudar(${i},1)">+</button></div></div>`;});
   document.getElementById("total").innerText="Total: "+dinheiro(totalCarrinho());
   document.getElementById("modal").style.display="flex";
 }
@@ -227,11 +221,7 @@ function finalizar(){
   texto+=`\nTotal: ${dinheiro(totalCarrinho())}\n\nNome: ${nome}\nCelular: ${cel}\n\nVou pagar no Pix 83981250786 e enviar o comprovante aqui.`;
   window.open("https://wa.me/5583981250786?text="+encodeURIComponent(texto),"_blank");
 }
-function abrirFoto(src,nome){
-  document.getElementById("fotoGrande").src=src;
-  document.getElementById("fotoNome").innerText=nome;
-  document.getElementById("fotoModal").style.display="flex";
-}
+function abrirFoto(src,nome){document.getElementById("fotoGrande").src=src;document.getElementById("fotoNome").innerText=nome;document.getElementById("fotoModal").style.display="flex";}
 function fecharFoto(){document.getElementById("fotoModal").style.display="none"}
 async function pagarCartao(){
   if(Object.keys(carrinho).length===0){alert("Adicione um produto ao carrinho primeiro.");return}
@@ -239,11 +229,10 @@ async function pagarCartao(){
     const items=Object.entries(carrinho).map(([i,q])=>({title:produtos[i][0],quantity:q,unit_price:produtos[i][2]}));
     const r=await fetch("/api/create-preference",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items})});
     const d=await r.json();
-    if(d.init_point){location.href=d.init_point}
-    else{alert(JSON.stringify(d))}
+    if(d.init_point){location.href=d.init_point}else{alert(JSON.stringify(d))}
   }catch(e){alert(e.message)}
 }
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
 </body>
 </html>
