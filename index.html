@@ -236,7 +236,7 @@ if(window.caches){caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}
 setTimeout(()=>{const a=document.getElementById("anoNovo");if(a)a.remove()},6500);
 (function(){
 const c=document.getElementById("fogos"),x=c.getContext("2d");
-let W,H,particulas=[],fogosLancados=0;
+let W,H,particulas=[];
 function tamanho(){W=c.width=innerWidth;H=c.height=innerHeight}
 tamanho();addEventListener("resize",tamanho);
 const cores=["#ffd700","#ffffff","#ff0000","#0044ff","#00c853","#c0c0c0"];
@@ -247,7 +247,8 @@ function explodir(){
     particulas.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vida:1,cor:cor});
   }
 }
-const lancar=setInterval(()=>{explodir();if(++fogosLancados>=16)clearInterval(lancar)},350);
+explodir();
+setInterval(explodir,700);
 function animar(){
   x.clearRect(0,0,W,H);
   particulas=particulas.filter(p=>p.vida>0);
@@ -257,8 +258,7 @@ function animar(){
     x.beginPath();x.arc(p.x,p.y,2.5,0,Math.PI*2);x.fill();
   });
   x.globalAlpha=1;
-  if(particulas.length||fogosLancados<16)requestAnimationFrame(animar);
-  else c.remove();
+  requestAnimationFrame(animar);
 }
 animar();
 })();
