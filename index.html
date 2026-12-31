@@ -160,7 +160,7 @@ function variantes(arq){
     base.replace("-tema-do-","-tema-"),
     base.replace("-tema-","-tema-do-")
   ];
-  if(base.includes("alice"))nomes.push("carimbos-alice-no-país-das-maravilhas","carimbos-alice-no-pais-das-maravilhas");
+  if(base.includes("alice"))nomes.push("carimbos-alice-no-país-das-maravilhas","carimbos-alice-no-p%C3%ADs-das-maravilhas");
   nomes=[...new Set(nomes)];
   let lista=[];
   nomes.forEach(n=>[".jpg",".jpeg",".png",".webp"].forEach(e=>lista.push(n+e)));
