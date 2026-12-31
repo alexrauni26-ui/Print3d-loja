@@ -62,15 +62,27 @@ footer a{color:#fff;text-decoration:none;font-weight:bold}
 .flutuante img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .zapFlutuante{bottom:86px}
 .instaFlutuante{bottom:152px}
-#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:flex-end;justify-content:center;z-index:30}
-.caixa{background:#fff;border-radius:22px 22px 0 0;padding:20px;width:100%;max-width:520px;max-height:92vh;overflow:auto}
+#modal{display:none;position:fixed;inset:0;background:#001233;z-index:30;overflow-y:auto;padding:18px 14px 30px}
+.modalConteudo{width:100%;max-width:520px;margin:0 auto}
+.modalLogo{display:block;height:74px;max-width:230px;object-fit:contain;margin:0 auto 16px}
+.caixa{background:#fff;border-radius:26px;padding:22px 20px;width:100%;box-shadow:0 10px 35px rgba(0,0,0,.35)}
+.caixaTopo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.caixaTopo h2{margin:0;font-size:25px;color:#001233}
+.total{background:#eaf2ff;color:#001233;border-radius:14px;padding:10px 14px;font-size:15px;font-weight:bold;white-space:nowrap}
 .item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0;gap:8px}
 .qtd button{width:32px;height:32px;border:0;border-radius:50%;background:#f0f0f0;font-weight:bold;cursor:pointer}
-.caixa input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;margin:6px 0 12px;font-size:16px}
-.total{font-size:20px;font-weight:bold;text-align:right;margin:15px 0}
-.finalizar{background:#00be5a;color:#fff;border:0;padding:16px;border-radius:14px;font-weight:bold;font-size:16px;cursor:pointer;width:100%}
-.fechar{background:#eee;border:0;padding:13px;border-radius:14px;width:100%;margin-top:10px;cursor:pointer}
-.chave{background:#f4f4f4;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
+.caixa label{display:block;font-weight:bold;font-size:14px;color:#001233;margin-top:16px}
+.caixa input{width:100%;padding:15px 16px;border:1.5px solid #dbe4f0;border-radius:14px;margin-top:7px;font-size:16px;outline:0;background:#fff}
+.caixa input:focus{border-color:#0057ff}
+.pixTitulo{font-weight:bold;font-size:14px;color:#001233;margin:18px 0 7px}
+.chave{background:#eaf2ff;border-radius:14px;padding:15px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:17px;color:#001233}
+.chave button{background:none;border:0;font-size:20px;cursor:pointer;padding:0}
+.pixObs{font-size:13px;color:#555;line-height:1.45;margin:12px 2px 18px}
+.finalizar{background:linear-gradient(90deg,#00c853,#aeea00,#ffd600,#ff9100,#ff4081,#7c4dff,#2979ff);color:#fff;border:0;padding:17px;border-radius:16px;font-weight:bold;font-size:16px;cursor:pointer;width:100%;text-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .12s ease}
+.finalizar:active{transform:scale(.97)}
+.fechar{background:#fff;color:#0057ff;border:1.5px solid #bcd3ff;padding:15px;border-radius:16px;width:100%;margin-top:12px;cursor:pointer;font-weight:bold;font-size:15px}
+.modalRodape{text-align:center;color:#fff;margin-top:20px;font-size:13px}
+.modalRodape img{height:42px;max-width:150px;object-fit:contain;display:block;margin:0 auto 6px}
 #fotoModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;align-items:center;justify-content:center;flex-direction:column;padding:18px}
 #fotoModal img{max-width:100%;max-height:78vh;border-radius:16px;object-fit:contain;background:#fff}
 #fotoModal p{color:#fff;font-weight:bold;text-align:center;margin:14px 0}
@@ -121,14 +133,20 @@ footer a{color:#fff;text-decoration:none;font-weight:bold}
 <button id="carrinhoBtn" onclick="abrirCarrinho()">🛒 Ver carrinho (0) - R$ 0,00</button>
 <a class="flutuante instaFlutuante" href="https://www.instagram.com/print3d_83/" target="_blank" aria-label="Instagram"><img src="IMG_3619.png" alt="Instagram"></a>
 <a class="flutuante zapFlutuante" href="https://wa.me/5583981250786?text=Ol%C3%A1%2C%20PRINT3D!%20Vim%20pelo%20site." target="_blank" aria-label="WhatsApp"><img src="IMG_3616.png" alt="WhatsApp"></a>
-<div id="modal"><div class="caixa">
-<h2>🛒 Seu carrinho</h2><div id="itens"></div><p class="total" id="total"></p>
-<label>Seu nome:</label><input id="nomeCliente" placeholder="Ex: Maria Silva">
-<label>Seu celular (WhatsApp):</label><input id="celCliente" type="tel" placeholder="Ex: 83 99999-9999">
-<p>Pagamento no Pix:</p><div class="chave">83981250786</div>
-<p style="font-size:14px">Finalize o pedido, pague no Pix e envie o comprovante na conversa que abrir.</p>
+<div id="modal"><div class="modalConteudo">
+<img class="modalLogo" src="IMG_3625.png" alt="PRINT3D" onerror="erroFoto(this)">
+<div class="caixa">
+<div class="caixaTopo"><h2>🛒 Seu carrinho</h2><div class="total" id="total"></div></div>
+<div id="itens"></div>
+<label>Seu nome:</label><input id="nomeCliente" placeholder="👤  Nome completo">
+<label>Seu celular (WhatsApp):</label><input id="celCliente" type="tel" placeholder="📱  (83) 99999-9999">
+<p class="pixTitulo">Pagamento no Pix:</p>
+<div class="chave"><span>83981250786</span><button id="copiarPixBtn" onclick="copiarPix()" aria-label="Copiar Pix">📋</button></div>
+<p class="pixObs">Finalize o pedido, pague no Pix e envie o comprovante na conversa que abrir.</p>
 <button class="finalizar" onclick="finalizar()">FINALIZAR PEDIDO NO WHATSAPP</button>
 <button class="fechar" onclick="fechar()">Continuar comprando</button>
+</div>
+<div class="modalRodape"><img src="IMG_3625.png" alt="PRINT3D" onerror="erroFoto(this)">📍 Santa Rita/PB</div>
 </div></div>
 <div id="fotoModal" onclick="fecharFoto()"><button>✕</button><img id="fotoGrande" src="" alt=""><p id="fotoNome"></p></div>
 <script>
@@ -245,9 +263,16 @@ function abrirCarrinho(){
   if(Object.keys(carrinho).length===0)itens.innerHTML="<p>Seu carrinho está vazio.</p>";
   Object.entries(carrinho).forEach(([i,q])=>{itens.innerHTML+=`<div class="item"><div><b>${produtos[i][0]}</b><br>${dinheiro(produtos[i][2])} x ${q} = <b>${dinheiro(produtos[i][2]*q)}</b></div><div class="qtd"><button onclick="mudar(${i},-1)">-</button> ${q} <button onclick="mudar(${i},1)">+</button></div></div>`;});
   document.getElementById("total").innerText="Total: "+dinheiro(totalCarrinho());
-  document.getElementById("modal").style.display="flex";
+  document.getElementById("modal").style.display="block";
+  document.getElementById("modal").scrollTop=0;
 }
 function fechar(){document.getElementById("modal").style.display="none"}
+function copiarPix(){
+  const btn=document.getElementById("copiarPixBtn");
+  function ok(){btn.innerText="✓";setTimeout(()=>btn.innerText="📋",1500)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText("83981250786").then(ok).catch(()=>alert("Chave Pix: 83981250786"))}
+  else alert("Chave Pix: 83981250786");
+}
 function finalizar(){
   const nome=document.getElementById("nomeCliente").value.trim(),cel=document.getElementById("celCliente").value.trim();
   if(Object.keys(carrinho).length===0){alert("Adicione um produto ao carrinho primeiro.");return}
