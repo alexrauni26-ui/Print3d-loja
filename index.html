@@ -126,7 +126,7 @@ const produtos=[
 ["Carimbos Tema Vaquinha","Kit de Carimbos",25,"carimbos-tema-vaquinha.jpg"],
 ["Carimbos Tema Ladybug","Kit de Carimbos",25,"carimbos-tema-ladybug.jpg"],
 ["Carimbos Tema Espaço","Kit de Carimbos",25,"carimbos-tema-espaco.jpg"],
-["Kit de Carimbos Alice no País das Maravilhas","Kit de Carimbos",27,"carimbos-alice-no-pa%C3%ADs-das-maravilhas.jpg"],
+["Kit de Carimbos Alice no País das Maravilhas","Kit de Carimbos",27,"carimbos-alice-no-país-das-maravilhas.jpg"],
 ["Kit de Carimbos Tema Natal","Kit de Carimbos",25,"carimbos-tema-do-natal.jpg"],
 ["Carimbos Tema Snoopy","Kit de Carimbos",27,"carimbos-tema-do-snoopy.jpg"],
 ["Kit de Ejetores para Docinho Tema K-pop","Kit de Ejetores",62,"ejetor-tema-k-pop.jpg"],
@@ -160,7 +160,7 @@ function variantes(arq){
     base.replace("-tema-do-","-tema-"),
     base.replace("-tema-","-tema-do-")
   ];
-  if(base.includes("alice"))nomes.push("carimbos-alice-no-país-das-maravilhas","carimbos-alice-no-p%C3%ADs-das-maravilhas");
+  if(base.includes("alice"))nomes.push("carimbos-alice-no-país-das-maravilhas","carimbos-alice-no-pais-das-maravilhas");
   nomes=[...new Set(nomes)];
   let lista=[];
   nomes.forEach(n=>[".jpg",".jpeg",".png",".webp"].forEach(e=>lista.push(n+e)));
