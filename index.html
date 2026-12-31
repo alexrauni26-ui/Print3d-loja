@@ -18,6 +18,8 @@ header{background:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px;p
 .carrinhoTopo{text-align:center;font-size:11px;cursor:pointer;position:relative;min-width:52px;margin-left:auto}
 .carrinhoTopo span{font-size:24px;display:block}
 .carrinhoTopo b{position:absolute;top:-4px;right:4px;background:#0057ff;color:#fff;border-radius:50%;width:20px;height:20px;line-height:20px;font-size:12px}
+.carrinhoTopo.pulso{animation:pulso .45s ease}
+@keyframes pulso{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
 nav{background:#001233;color:#fff;display:flex;gap:4px;overflow-x:auto;padding:0 8px}
 nav button{background:none;border:0;color:#fff;padding:13px 14px;font-weight:bold;white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent}
 nav button.ativo{color:#00c2ff;border-bottom-color:#00c2ff}
@@ -44,7 +46,10 @@ nav button.ativo{color:#00c2ff;border-bottom-color:#00c2ff}
 .qtdProd{display:flex;align-items:center;justify-content:space-between;background:#f0f4fa;border-radius:10px;padding:4px}
 .qtdProd button{width:42px;height:34px;border:0;border-radius:8px;background:#fff;font-size:20px;font-weight:bold;cursor:pointer}
 .qtdProd span{flex:1;text-align:center;font-weight:bold}
-.add{background:#0057ff;color:#fff;border:0;height:44px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%;font-size:13px;white-space:nowrap}
+.add{background:#0057ff;color:#fff;border:0;height:44px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%;font-size:13px;white-space:nowrap;transition:transform .12s ease,background .2s ease}
+.add:active{transform:scale(.93)}
+.add.adicionado{background:#00be5a;transform:scale(.97)}
+.fotoVoando{position:fixed;z-index:70;border-radius:14px;object-fit:cover;pointer-events:none;box-shadow:0 8px 25px rgba(0,0,0,.35);transition:all .85s cubic-bezier(.5,-0.1,.3,1)}
 .faltando{color:red;font-size:11px;word-break:break-all;padding:20px 10px;text-align:center}
 .beneficios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 12px 16px;background:#eef3fa;border-radius:14px;padding:16px}
 .beneficios div{font-size:13px}.beneficios b{display:block;font-size:14px;color:#001233}
@@ -82,7 +87,7 @@ footer a{color:#fff;text-decoration:none;font-weight:bold}
 <header>
 <img class="logo" src="IMG_3625.png" alt="PRINT3D" onerror="erroFoto(this)">
 <div class="busca"><input id="busca" placeholder="O que você está procurando?" oninput="buscar()"><button>🔍</button></div>
-<div class="carrinhoTopo" onclick="abrirCarrinho()"><span>🛒</span>Carrinho<b id="qtdTopo">0</b></div>
+<div class="carrinhoTopo" id="carrinhoTopo" onclick="abrirCarrinho()"><span>🛒</span>Carrinho<b id="qtdTopo">0</b></div>
 </header>
 <nav id="nav"></nav>
 <section class="hero"><div>
@@ -195,13 +200,43 @@ function mostrar(){
     <div class="cat">${p[1]}</div><h3>${p[0]}</h3><p class="preco">${dinheiro(p[2])}</p>
     <div class="linha"><div class="qtdProd">
     <button onclick="mudarQtd(${i},-1)">-</button><span id="qtd-${i}">${quantidades[i]}</span><button onclick="mudarQtd(${i},1)">+</button>
-    </div><button class="add" onclick="adicionar(${i})">🛒 Adicionar ao Carrinho</button></div></div>`;
+    </div><button class="add" onclick="adicionar(${i},this)">🛒 Adicionar ao Carrinho</button></div></div>`;
   });
   if(!lista.innerHTML)lista.innerHTML="<p style='padding:20px'>Nenhum produto encontrado.</p>";
 }
 mostrar();
 function mudarQtd(i,d){quantidades[i]=Math.max(1,(quantidades[i]||1)+d);document.getElementById("qtd-"+i).innerText=quantidades[i]}
-function adicionar(i){const q=quantidades[i]||1;carrinho[i]=(carrinho[i]||0)+q;atualizarBotao();alert(q+"x "+produtos[i][0]+" adicionado ao carrinho!")}
+function adicionar(i,botao){
+  const q=quantidades[i]||1;
+  carrinho[i]=(carrinho[i]||0)+q;
+  atualizarBotao();
+  if(botao){
+    const textoOriginal="🛒 Adicionar ao Carrinho";
+    botao.classList.add("adicionado");
+    botao.innerText="✓ Adicionado!";
+    setTimeout(()=>{botao.classList.remove("adicionado");botao.innerText=textoOriginal},1300);
+    const foto=botao.closest(".produto").querySelector("img");
+    const destino=document.getElementById("carrinhoTopo");
+    if(foto&&destino){
+      const r=foto.getBoundingClientRect(),d=destino.getBoundingClientRect();
+      const clone=document.createElement("img");
+      clone.src=foto.src;clone.className="fotoVoando";
+      clone.style.left=r.left+"px";clone.style.top=r.top+"px";
+      clone.style.width=r.width+"px";clone.style.height=r.height+"px";
+      document.body.appendChild(clone);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        clone.style.left=(d.left+d.width/2-18)+"px";
+        clone.style.top=(d.top+d.height/2-18)+"px";
+        clone.style.width="36px";clone.style.height="36px";
+        clone.style.borderRadius="50%";clone.style.opacity="0.25";
+      }));
+      setTimeout(()=>{
+        clone.remove();
+        destino.classList.remove("pulso");void destino.offsetWidth;destino.classList.add("pulso");
+      },880);
+    }
+  }
+}
 function mudar(i,d){carrinho[i]+=d;if(carrinho[i]<=0)delete carrinho[i];atualizarBotao();abrirCarrinho()}
 function totalCarrinho(){return Object.entries(carrinho).reduce((s,[i,q])=>s+produtos[i][2]*q,0)}
 function atualizarBotao(){const qtd=Object.values(carrinho).reduce((s,q)=>s+q,0);document.getElementById("carrinhoBtn").innerText=`🛒 Ver carrinho (${qtd}) - ${dinheiro(totalCarrinho())}`;document.getElementById("qtdTopo").innerText=qtd;}
