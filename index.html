@@ -53,9 +53,10 @@ footer img{height:60px;max-width:200px;object-fit:contain}
 footer p{font-size:14px;line-height:1.6}
 footer a{color:#fff;text-decoration:none;font-weight:bold}
 #carrinhoBtn{position:fixed;left:12px;right:12px;bottom:12px;background:#00be5a;color:#fff;border:0;padding:16px;border-radius:16px;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,.25);z-index:20}
-.flutuante{position:fixed;right:14px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 15px rgba(0,0,0,.3);z-index:21}
-.zapFlutuante{bottom:86px;background:#25d366}
-.instaFlutuante{bottom:152px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.flutuante{position:fixed;right:14px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;text-decoration:none;box-shadow:0 4px 15px rgba(0,0,0,.3);z-index:21;background:#fff}
+.flutuante img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.zapFlutuante{bottom:86px}
+.instaFlutuante{bottom:152px}
 #modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:flex-end;justify-content:center;z-index:30}
 .caixa{background:#fff;border-radius:22px 22px 0 0;padding:20px;width:100%;max-width:520px;max-height:92vh;overflow:auto}
 .item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0;gap:8px}
@@ -115,8 +116,8 @@ footer a{color:#fff;text-decoration:none;font-weight:bold}
 <p>© 2026 Print3D. Todos os direitos reservados.</p>
 </footer>
 <button id="carrinhoBtn" onclick="abrirCarrinho()">🛒 Ver carrinho (0) - R$ 0,00</button>
-<a class="flutuante instaFlutuante" href="https://www.instagram.com/print3d_83/" target="_blank" aria-label="Instagram">📸</a>
-<a class="flutuante zapFlutuante" href="https://wa.me/5583981250786?text=Ol%C3%A1%2C%20PRINT3D!%20Vim%20pelo%20site." target="_blank" aria-label="WhatsApp">💬</a>
+<a class="flutuante instaFlutuante" href="https://www.instagram.com/print3d_83/" target="_blank" aria-label="Instagram"><img src="IMG_3609.png" alt="Instagram"></a>
+<a class="flutuante zapFlutuante" href="https://wa.me/5583981250786?text=Ol%C3%A1%2C%20PRINT3D!%20Vim%20pelo%20site." target="_blank" aria-label="WhatsApp"><img src="IMG_3610.jpeg" alt="WhatsApp"></a>
 <div id="modal"><div class="caixa">
 <h2>🛒 Seu carrinho</h2><div id="itens"></div><p class="total" id="total"></p>
 <label>Seu nome:</label><input id="nomeCliente" placeholder="Ex: Maria Silva">
@@ -146,12 +147,12 @@ const produtos=[
 ["Letreiro Decorativo Ore e Confie Bege","Letreiros Personalizados",27,"letreiro-decorativo-ore-e-confie-bege.jpg"],
 ["Chaveiro Papai Noel","Chaveiros",11,"chaveiro-papai-noel.jpg"],
 ["Chaveiro Feliz Ano Novo","Chaveiros",10,"IMG_3598.jpeg"],
-["Chaveiro Feliz Natal","Chaveiros",10,"chaveiro-feliz-natal.jpg"],
-["Chaveiro Naruto","Chaveiros",10,"chaveiro-naruto.jpg"],
-["Chaveiro Sasuke","Chaveiros",10,"chaveiro-sasuke.jpg"],
-["Chaveiro Sakura","Chaveiros",10,"chaveiro-sakura.jpg"],
-["Chaveiro Capacete","Chaveiros",10,"chaveiro-capacete.jpg"],
-["Kit de Chaveiros Natalinos","Chaveiros",22,"kit-chaveiros-natalinos.jpg"]
+["Chaveiro Feliz Natal","Chaveiros",10,"IMG_3601.jpeg"],
+["Chaveiro Naruto","Chaveiros",10,"IMG_3359.jpeg"],
+["Chaveiro Sasuke","Chaveiros",10,"IMG_3360.jpeg"],
+["Chaveiro Sakura","Chaveiros",10,"IMG_3361.jpeg"],
+["Chaveiro Capacete","Chaveiros",10,"IMG_3606.jpeg"],
+["Kit de Chaveiros Natalinos","Chaveiros",22,"IMG_3357.jpeg"]
 ];
 let carrinho={},quantidades={},catAtual="Todos";
 const lista=document.getElementById("lista"),nav=document.getElementById("nav");
@@ -226,7 +227,6 @@ function finalizar(){
 }
 function abrirFoto(src,nome){document.getElementById("fotoGrande").src=src;document.getElementById("fotoNome").innerText=nome;document.getElementById("fotoModal").style.display="flex";}
 function fecharFoto(){document.getElementById("fotoModal").style.display="none"}
-/* limpa o cache velho que segurava a versão antiga */
 if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()))}
 if(window.caches){caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}
 </script>
