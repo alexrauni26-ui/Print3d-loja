@@ -48,7 +48,13 @@ nav button.ativo{color:#00c2ff;border-bottom-color:#00c2ff}
 .titulo a{color:#0057ff;font-weight:bold;text-decoration:none;font-size:14px;white-space:nowrap}
 #lista{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 12px 16px}
 .produto{background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;padding-bottom:12px}
-.produto img{width:100%;height:150px;object-fit:cover;background:#eee;cursor:zoom-in}
+.produto>img{width:100%;height:150px;object-fit:cover;background:#eee;cursor:zoom-in;display:block}
+.carrossel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carrossel::-webkit-scrollbar{display:none}
+.carrossel img{width:100%;height:150px;object-fit:cover;background:#eee;cursor:zoom-in;flex:0 0 100%;scroll-snap-align:start;display:block}
+.bolinhas{text-align:center;padding:6px 0 0}
+.bolinhas i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#cbd5e1;margin:0 3px;transition:background .2s ease}
+.bolinhas i.ativa{background:#0057ff}
 .produto h3{font-size:14px;min-height:34px;margin:10px 12px 0}
 .cat{color:#0057ff;font-size:12px;margin:8px 12px 0;font-weight:bold}
 .preco{font-weight:bold;font-size:19px;margin:8px 12px}
@@ -163,7 +169,7 @@ footer a{color:#fff;text-decoration:none;font-weight:bold}
 <div id="fotoModal" onclick="fecharFoto()"><button>✕</button><img id="fotoGrande" src="" alt=""><p id="fotoNome"></p></div>
 <script>
 const produtos=[
-["Kit Escolar","Escolar",35,"IMG_3658.jpeg"],
+["Kit Escolar Menino e Menina","Escolar",35,["IMG_3658.jpeg","C649BCD2-36D8-4667-87D7-8977600EA230.png"]],
 ["Plaquinha de Nascimento Personalizado","Bebê / Maternidade",65,"plaquinha-de-nascimento-personalizado.jpg"],
 ["Trio de Esculturas Geométricas","Decoração",119,"trio-de-esculturas-geometricas.jpg"],
 ["Kit de Carimbos Tema São João","Kit de Carimbos",28,"kit-carimbos-sao-joao.jpg"],
@@ -218,6 +224,19 @@ function erroFoto(img){
   img.onerror=null;
   img.outerHTML='<p class="faltando">FOTO NÃO ACHADA:<br>'+img.dataset.original+'</p>';
 }
+function fotoProduto(p){
+  if(Array.isArray(p[3])){
+    let imgs=p[3].map(f=>`<img src="${encodeURI(f)}" alt="${p[0]}" loading="lazy" onclick="abrirFoto(this.src,'${p[0]}')" onerror="erroFoto(this)">`).join("");
+    let bolinhas=p[3].map((f,j)=>`<i class="${j===0?"ativa":""}"></i>`).join("");
+    return `<div class="carrossel" onscroll="rolouFoto(this)">${imgs}</div><div class="bolinhas">${bolinhas}</div>`;
+  }
+  return `<img src="${encodeURI(p[3])}" alt="${p[0]}" loading="lazy" onclick="abrirFoto(this.src,'${p[0]}')" onerror="erroFoto(this)">`;
+}
+function rolouFoto(el){
+  const indice=Math.round(el.scrollLeft/el.clientWidth);
+  const bolinhas=el.nextElementSibling.querySelectorAll("i");
+  bolinhas.forEach((b,j)=>b.classList.toggle("ativa",j===indice));
+}
 function mostrar(){
   const termo=document.getElementById("busca").value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   lista.innerHTML="";
@@ -228,7 +247,7 @@ function mostrar(){
     if(!quantidades[i])quantidades[i]=1;
     const jaAdicionado=!!carrinho[i];
     lista.innerHTML+=`<div class="produto">
-    <img src="${encodeURI(p[3])}" alt="${p[0]}" loading="lazy" onclick="abrirFoto(this.src,'${p[0]}')" onerror="erroFoto(this)">
+    ${fotoProduto(p)}
     <div class="cat">${p[1]}</div><h3>${p[0]}</h3><p class="preco">${dinheiro(p[2])}</p>
     <div class="linha"><div class="qtdProd">
     <button onclick="mudarQtd(${i},-1)">-</button><span id="qtd-${i}">${quantidades[i]}</span><button onclick="mudarQtd(${i},1)">+</button>
