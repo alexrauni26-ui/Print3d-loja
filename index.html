@@ -126,7 +126,7 @@ const produtos=[
 ["Carimbos Tema Vaquinha","Kit de Carimbos",25,"carimbos-tema-vaquinha.jpg"],
 ["Carimbos Tema Ladybug","Kit de Carimbos",25,"carimbos-tema-ladybug.jpg"],
 ["Carimbos Tema Espaço","Kit de Carimbos",25,"carimbos-tema-espaco.jpg"],
-["Kit de Carimbos Alice no Pais das Maravilhas","Kit de Carimbos",27,"carimbos-alice-no-país-das-maravilhas.jpg"],
+["Kit de Carimbos Alice no País das Maravilhas","Kit de Carimbos",27,"carimbos-alice-no-país-das-maravilhas.jpg"],
 ["Kit de Carimbos Tema Natal","Kit de Carimbos",25,"carimbos-tema-do-natal.jpg"],
 ["Carimbos Tema Snoopy","Kit de Carimbos",27,"carimbos-tema-do-snoopy.jpg"],
 ["Kit de Ejetores para Docinho Tema K-pop","Kit de Ejetores",62,"ejetor-tema-k-pop.jpg"],
@@ -151,32 +151,26 @@ function dinheiro(v){return v.toLocaleString("pt-BR",{style:"currency",currency:
 categorias.forEach((c,i)=>{const b=document.createElement("button");b.textContent=i===0?"Início":c;if(i===0)b.classList.add("ativo");b.onclick=()=>filtrar(c);b.dataset.cat=c;nav.appendChild(b);});
 function filtrar(c){catAtual=c;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("ativo",x.dataset.cat===c));mostrar();document.getElementById("produtos").scrollIntoView({behavior:"smooth"});}
 function buscar(){mostrar()}
-/* CORREÇÃO DAS FOTOS: tenta nomes parecidos automaticamente */
 function variantes(arq){
   const base=arq.replace(/\.(jpg|jpeg|png|webp)$/i,"");
   let nomes=[base,
+    base.normalize("NFD").replace(/[\u0300-\u036f]/g,""),
     base.startsWith("kit-")?base.slice(4):"kit-"+base,
     base.replace("carimbos-","kit-carimbos-").replace("kit-kit-","kit-"),
-    base.replace("kit-carimbos-","carimbos-"),
     base.replace("-tema-do-","-tema-"),
-    base.replace("-tema-","-tema-do-"),
-    base.replace("-tema-","-"),
-    base.replace("ejetor-","ejetores-"),
-    base.replace("ejetores-","ejetor-"),
-    base.replace("chaveiro-","chaveiros-"),
-    base.replace("chaveiros-","chaveiro-")
+    base.replace("-tema-","-tema-do-")
   ];
-  if(base.includes("alice"))nomes.push("kit-carimbos-alice-no-pais-das-maravilhas","carimbos-tema-alice","kit-carimbos-tema-alice","carimbos-alice","alice-no-pais-das-maravilhas");
+  if(base.includes("alice"))nomes.push("carimbos-alice-no-país-das-maravilhas","carimbos-alice-no-pais-das-maravilhas");
   nomes=[...new Set(nomes)];
   let lista=[];
-  nomes.forEach(n=>[".jpg",".jpeg",".png",".webp",".JPG"].forEach(e=>lista.push(n+e)));
+  nomes.forEach(n=>[".jpg",".jpeg",".png",".webp"].forEach(e=>lista.push(n+e)));
   return lista.filter(x=>x!==arq);
 }
 function erroFoto(img){
-  if(!img.dataset.original)img.dataset.original=img.getAttribute("src");
+  if(!img.dataset.original)img.dataset.original=decodeURIComponent(img.getAttribute("src"));
   const tentativas=variantes(img.dataset.original);
   let t=parseInt(img.dataset.t||"0");
-  if(t<tentativas.length){img.dataset.t=t+1;img.src=tentativas[t];return;}
+  if(t<tentativas.length){img.dataset.t=t+1;img.src=encodeURI(tentativas[t]);return;}
   img.onerror=null;
   img.outerHTML='<p class="faltando">FOTO NÃO ACHADA:<br>'+img.dataset.original+'</p>';
 }
@@ -189,7 +183,7 @@ function mostrar(){
     if(termo&&!nomeBusca.includes(termo))return;
     if(!quantidades[i])quantidades[i]=1;
     lista.innerHTML+=`<div class="produto">
-    <img src="${p[3]}" alt="${p[0]}" loading="lazy" onclick="abrirFoto(this.src,'${p[0]}')" onerror="erroFoto(this)">
+    <img src="${encodeURI(p[3])}" alt="${p[0]}" loading="lazy" onclick="abrirFoto(this.src,'${p[0]}')" onerror="erroFoto(this)">
     <div class="cat">${p[1]}</div><h3>${p[0]}</h3><p class="preco">${dinheiro(p[2])}</p>
     <div class="linha"><div class="qtdProd">
     <button onclick="mudarQtd(${i},-1)">-</button><span id="qtd-${i}">${quantidades[i]}</span><button onclick="mudarQtd(${i},1)">+</button>
@@ -232,7 +226,9 @@ async function pagarCartao(){
     if(d.init_point){location.href=d.init_point}else{alert(JSON.stringify(d))}
   }catch(e){alert(e.message)}
 }
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+/* limpa o cache velho que segurava a versão antiga */
+if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()))}
+if(window.caches){caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}
 </script>
 </body>
 </html>
