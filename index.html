@@ -31,8 +31,9 @@ nav button.ativo{color:#00c2ff;border-bottom-color:#00c2ff}
 .hero img{width:38%;max-width:220px;border-radius:20px;flex-shrink:0}
 .dots{text-align:center;padding:8px}.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#cbd5e1;margin:0 3px}.dots i:first-child{background:#0057ff}
 .iconCats{display:flex;gap:10px;overflow-x:auto;padding:8px 12px 14px}
-.iconCats button{background:#fff;border:1px solid #dbe4f0;border-radius:14px;min-width:86px;padding:14px 6px;color:#0033aa;font-weight:bold;cursor:pointer}
-.iconCats span{font-size:28px;display:block;margin-bottom:6px}
+.iconCats button{background:#fff;border:1px solid #dbe4f0;border-radius:14px;min-width:92px;padding:12px 6px;color:#0033aa;font-weight:bold;cursor:pointer;font-size:12px;line-height:1.25}
+.iconCats span{font-size:28px;display:block;margin-bottom:6px;height:46px;line-height:46px}
+.iconCats img{width:46px;height:46px;object-fit:contain;display:block;margin:0 auto 6px}
 .titulo{display:flex;justify-content:space-between;align-items:center;padding:6px 14px}
 .titulo h2{margin:0;font-size:21px;border-left:5px solid #0057ff;padding-left:10px}
 .titulo a{color:#0057ff;font-weight:bold;text-decoration:none;font-size:14px;white-space:nowrap}
@@ -48,7 +49,7 @@ nav button.ativo{color:#00c2ff;border-bottom-color:#00c2ff}
 .qtdProd span{flex:1;text-align:center;font-weight:bold}
 .add{background:#0057ff;color:#fff;border:0;height:44px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%;font-size:13px;white-space:nowrap;transition:transform .12s ease,background .2s ease}
 .add:active{transform:scale(.93)}
-.add.adicionado{background:#00be5a;transform:scale(.97)}
+.add.adicionado{background:#00be5a}
 .fotoVoando{position:fixed;z-index:70;border-radius:14px;object-fit:cover;pointer-events:none;box-shadow:0 8px 25px rgba(0,0,0,.35);transition:all .85s cubic-bezier(.5,-0.1,.3,1)}
 .faltando{color:red;font-size:11px;word-break:break-all;padding:20px 10px;text-align:center}
 .beneficios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 12px 16px;background:#eef3fa;border-radius:14px;padding:16px}
@@ -109,11 +110,11 @@ footer a{color:#fff;text-decoration:none;font-weight:bold}
 </div><img src="IMG_3625.png" alt="PRINT3D" onerror="erroFoto(this)"></section>
 <div class="dots"><i></i><i></i><i></i><i></i></div>
 <div class="iconCats">
-<button onclick="filtrar('Chaveiros')"><span>🔑</span>Chaveiros</button>
-<button onclick="filtrar('Kit de Carimbos')"><span>🖨️</span>Carimbos</button>
-<button onclick="filtrar('Decoração')"><span>🖼️</span>Decoração</button>
-<button onclick="filtrar('Kit de Ejetores')"><span>🏅</span>Ejetores</button>
-<button onclick="filtrar('Bebê / Maternidade')"><span>👶</span>Bebê</button>
+<button onclick="filtrar('Chaveiros')"><img src="E3456C3A-DB86-4AEA-801B-2F7A663B3F77.png" alt="Chaveiros">Chaveiros</button>
+<button onclick="filtrar('Kit de Carimbos')"><img src="29D0B3D4-D6A0-4677-AFB6-4874999C745D.png" alt="Carimbo de Docinho">Carimbo de Docinho</button>
+<button onclick="filtrar('Decoração')"><img src="B65D18FE-CADE-4EA6-A863-FC248F03F9C0.png" alt="Decoração">Decoração</button>
+<button onclick="filtrar('Kit de Ejetores')"><img src="9053FBA6-3BC2-4CB9-8D0E-46C3FE1EF657.png" alt="Ejetores">Ejetores</button>
+<button onclick="filtrar('Bebê / Maternidade')"><img src="594D66DD-0771-49BB-A321-F58081BC22E4.png" alt="Produtos de Maternidade">Produtos de Maternidade</button>
 <button onclick="filtrar('Todos')"><span>•••</span>Outros</button>
 </div>
 <div class="titulo" id="produtos"><h2>Produtos em Destaque</h2><a href="#" onclick="filtrar('Todos');return false">Ver todos →</a></div>
@@ -213,12 +214,13 @@ function mostrar(){
     const nomeBusca=p[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     if(termo&&!nomeBusca.includes(termo))return;
     if(!quantidades[i])quantidades[i]=1;
+    const jaAdicionado=!!carrinho[i];
     lista.innerHTML+=`<div class="produto">
     <img src="${encodeURI(p[3])}" alt="${p[0]}" loading="lazy" onclick="abrirFoto(this.src,'${p[0]}')" onerror="erroFoto(this)">
     <div class="cat">${p[1]}</div><h3>${p[0]}</h3><p class="preco">${dinheiro(p[2])}</p>
     <div class="linha"><div class="qtdProd">
     <button onclick="mudarQtd(${i},-1)">-</button><span id="qtd-${i}">${quantidades[i]}</span><button onclick="mudarQtd(${i},1)">+</button>
-    </div><button class="add" onclick="adicionar(${i},this)">🛒 Adicionar ao Carrinho</button></div></div>`;
+    </div><button class="add${jaAdicionado?" adicionado":""}" onclick="adicionar(${i},this)">${jaAdicionado?"✓ Adicionado!":"🛒 Adicionar ao Carrinho"}</button></div></div>`;
   });
   if(!lista.innerHTML)lista.innerHTML="<p style='padding:20px'>Nenhum produto encontrado.</p>";
 }
@@ -229,10 +231,8 @@ function adicionar(i,botao){
   carrinho[i]=(carrinho[i]||0)+q;
   atualizarBotao();
   if(botao){
-    const textoOriginal="🛒 Adicionar ao Carrinho";
     botao.classList.add("adicionado");
     botao.innerText="✓ Adicionado!";
-    setTimeout(()=>{botao.classList.remove("adicionado");botao.innerText=textoOriginal},1300);
     const foto=botao.closest(".produto").querySelector("img");
     const destino=document.getElementById("carrinhoTopo");
     if(foto&&destino){
@@ -255,7 +255,7 @@ function adicionar(i,botao){
     }
   }
 }
-function mudar(i,d){carrinho[i]+=d;if(carrinho[i]<=0)delete carrinho[i];atualizarBotao();abrirCarrinho()}
+function mudar(i,d){carrinho[i]+=d;if(carrinho[i]<=0)delete carrinho[i];atualizarBotao();mostrar();abrirCarrinho()}
 function totalCarrinho(){return Object.entries(carrinho).reduce((s,[i,q])=>s+produtos[i][2]*q,0)}
 function atualizarBotao(){const qtd=Object.values(carrinho).reduce((s,q)=>s+q,0);document.getElementById("carrinhoBtn").innerText=`🛒 Ver carrinho (${qtd}) - ${dinheiro(totalCarrinho())}`;document.getElementById("qtdTopo").innerText=qtd;}
 function abrirCarrinho(){
